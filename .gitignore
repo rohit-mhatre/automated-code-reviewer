@@ -1,0 +1,386 @@
+# ===========================
+# SECURITY & SENSITIVE DATA
+# ===========================
+# Environment files
+.env
+.env.*
+!.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Configuration files with secrets
+application-*.properties
+application-*.yml
+application-*.yaml
+**/application-secrets.properties
+**/application-local.properties
+**/application-dev.properties
+**/application-prod.properties
+
+# API Keys & Tokens
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+keys/
+credentials/
+tokens/
+oauth/
+github-token.txt
+sonarqube-token.txt
+jwt-secret.txt
+
+# Database credentials
+database.properties
+db-config.properties
+db-credentials.json
+postgres.conf
+
+# Docker secrets
+docker-compose.override.yml
+docker-compose.prod.yml
+docker-compose.local.yml
+.docker/
+docker/secrets/
+
+# Webhook secrets
+webhook-secrets.txt
+github-webhook-secret
+sonar-webhook-secret
+
+# SSL/TLS Certificates
+*.crt
+*.cer
+*.der
+*.p7b
+*.p7c
+*.p7s
+*.csr
+ssl/
+certificates/
+
+# ===========================
+# JAVA & SPRING BOOT
+# ===========================
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# STS (Spring Tool Suite)
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+*.log
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# Eclipse
+.metadata
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.loadpath
+.recommenders
+
+# Maven
+.mvn/wrapper/maven-wrapper.properties
+.mvn/timing.properties
+.mvn/wrapper/MavenWrapperDownloader.java
+dependency-reduced-pom.xml
+
+# ===========================
+# DATABASES & DATA
+# ===========================
+# H2 Database files
+*.db
+*.mv.db
+*.trace.db
+*.lock.db
+
+# PostgreSQL
+postgres-data/
+pgdata/
+*.sql.backup
+
+# Database dumps & backups
+*.dump
+*.sql.gz
+*.backup
+backups/
+dumps/
+
+# Redis
+redis-data/
+*.rdb
+
+# ===========================
+# LOGS & MONITORING
+# ===========================
+# Log files
+*.log
+*.log.*
+logs/
+log/
+application.log
+error.log
+debug.log
+access.log
+catalina.out
+
+# Log4j & Logback
+logback-spring.xml.local
+log4j2-spring.xml.local
+
+# Monitoring data
+monitoring/
+metrics/
+traces/
+profiling/
+
+# ===========================
+# BUILD & COMPILATION
+# ===========================
+# Compiled class files
+*.class
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual machine crash logs
+hs_err_pid*
+replay_pid*
+
+# ===========================
+# FRONTEND / NODE.JS
+# ===========================
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Build output
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# Editor directories and files
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# React build
+build/
+public/build/
+
+# ===========================
+# TESTING
+# ===========================
+# Test reports
+target/surefire-reports/
+target/failsafe-reports/
+test-results/
+coverage/
+*.lcov
+jacoco.exec
+
+# JUnit Platform
+junit-platform-properties
+
+# ===========================
+# DOCKER & CONTAINERS
+# ===========================
+# Docker data
+docker-data/
+volumes/
+.dockerignore.local
+
+# Container logs
+container-logs/
+
+# ===========================
+# GIT OPERATIONS
+# ===========================
+# Repository clones (for analysis)
+repos/
+cloned-repos/
+temp-repos/
+analysis-repos/
+
+# Git hooks
+.git/hooks/pre-commit.local
+.git/hooks/pre-push.local
+
+# ===========================
+# SONARQUBE & ANALYSIS
+# ===========================
+# SonarQube
+.sonar/
+.sonarlint/
+sonar-project.properties.local
+coverage.xml
+checkstyle-result.xml
+
+# Code analysis reports
+reports/
+analysis-reports/
+quality-reports/
+
+# ===========================
+# DEPLOYMENT & CLOUD
+# ===========================
+# Kubernetes secrets
+k8s-secrets/
+*.kubeconfig
+helm/values-*.yaml
+!helm/values-example.yaml
+
+# Cloud provider files
+.aws/
+.gcp/
+.azure/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+terraform.tfvars.json
+
+# Ansible
+ansible-vault-password.txt
+inventory.ini
+
+# ===========================
+# OPERATING SYSTEM
+# ===========================
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Windows
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ===========================
+# TEMPORARY & CACHE
+# ===========================
+# Temporary files
+temp/
+tmp/
+*.tmp
+*.temp
+.cache/
+cache/
+
+# Backup files
+*.bak
+*.backup
+*.old
+*~
+
+# ===========================
+# DEVELOPMENT TOOLS
+# ===========================
+# JMeter
+*.jmx.local
+
+# Postman
+*.postman_environment.json
+*.postman_collection.json.local
+
+# Insomnia
+insomnia-export.json
+
+# ===========================
+# SENSITIVE BUSINESS DATA
+# ===========================
+# User data exports
+user-data/
+exports/
+data-dumps/
+
+# Configuration backups
+config-backup/
+settings-backup/
+
+# Scripts with credentials
+deploy-with-secrets.sh
+production-deploy.sh
+
+# ===========================
+# CUSTOM APPLICATION SPECIFIC
+# ===========================
+# Repository analysis cache
+analysis-cache/
+.analysis/
+
+# Code review reports
+review-reports/
+code-reports/
+
+# Performance testing results
+load-test-results/
+benchmark-results/
+
+# Migration scripts with data
+migration-data/
+seed-data/
+
+# Email templates with credentials
+email-config/
+notification-config/

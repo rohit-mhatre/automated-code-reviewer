@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Review Platform</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn-github {
+            background-color: #24292e;
+            color: white;
+        }
+        .btn-github:hover {
+            background-color: #2c3238;
+        }
+        .btn-api {
+            background-color: #0366d6;
+            color: white;
+        }
+        .btn-api:hover {
+            background-color: #0256cc;
+        }
+        .api-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e1e4e8;
+        }
+        .endpoint {
+            background-color: #f6f8fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #0366d6;
+            font-family: 'Courier New', monospace;
+        }
+        .method {
+            display: inline-block;
+            padding: 2px 8px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .method.post {
+            background-color: #fd7e14;
+        }
+        .method.put {
+            background-color: #6f42c1;
+        }
+        .method.delete {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Code Review Platform</h1>
+        <p>Welcome to the automated code analysis platform with Git integration.</p>
+        
+        <div class="login-section">
+            <h2>Authentication Options</h2>
+            <a href="/oauth2/authorization/github" class="btn btn-github">
+                Login with GitHub
+            </a>
+            <p style="margin-top: 20px;">
+                <small>Or use basic authentication for API testing:<br>
+                Username: <code>admin</code>, Password: <code>admin</code><br>
+                Username: <code>user</code>, Password: <code>user</code></small>
+            </p>
+        </div>
+
+        <div class="api-section">
+            <h2>Available API Endpoints</h2>
+            
+            <h3>Authentication</h3>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/auth/user - Get current authenticated user
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/auth/success - OAuth success callback
+            </div>
+            
+            <h3>Repositories</h3>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/repositories - List repositories
+            </div>
+            <div class="endpoint">
+                <span class="method post">POST</span> /api/repositories - Create repository
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/repositories/{id} - Get repository details
+            </div>
+            
+            <h3>GitHub Integration</h3>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/repositories/github/repositories - List GitHub repositories
+            </div>
+            <div class="endpoint">
+                <span class="method post">POST</span> /api/repositories/github/sync - Sync all repositories
+            </div>
+            <div class="endpoint">
+                <span class="method post">POST</span> /api/repositories/github/sync/{owner}/{repo} - Sync single repository
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/repositories/github/sync/status - Get sync status
+            </div>
+            
+            <h3>Pull Requests</h3>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/pull-requests - List pull requests
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/pull-requests/{id} - Get pull request details
+            </div>
+            
+            <h3>Analytics</h3>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/analytics/overview - System overview
+            </div>
+            <div class="endpoint">
+                <span class="method">GET</span> /api/analytics/repositories - Repository analytics
+            </div>
+        </div>
+    </div>
+</body>
+</html>

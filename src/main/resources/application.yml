@@ -1,0 +1,86 @@
+spring:
+  application:
+    name: code-review-platform
+  main:
+    allow-bean-definition-overriding: true
+  
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+  
+  h2:
+    console:
+      enabled: true
+  
+  webflux:
+    base-path: /api
+  
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${GITHUB_CLIENT_ID:your-github-client-id}
+            client-secret: ${GITHUB_CLIENT_SECRET:your-github-client-secret}
+            scope: repo,user:email,read:user
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            client-name: GitHub
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    com.codeanalysis.codereview: DEBUG
+    org.springframework.web: INFO
+    org.eclipse.jgit: INFO
+
+app:
+  sonarqube:
+    url: ${SONARQUBE_URL:http://localhost:9001}
+    token: ${SONARQUBE_TOKEN:test-token}
+  
+  git:
+    temp-dir: ${TEMP_DIR:/tmp/git-repos}
+    webhook-secret: ${WEBHOOK_SECRET:test-secret}
+  
+  analysis:
+    max-concurrent-jobs: 5
+    timeout-minutes: 30
+  
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:3000}
+    allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+    allowed-headers: "*"
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
